@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elite Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #7F00FF, #E100FF);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      color: white;
+    }
+
+    .logo {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .logo img {
+      width: 150px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 36px;
+      margin: 20px 0;
+      text-shadow: 2px 2px 4px #000000aa;
+    }
+
+    .chat-container {
+      width: 90%;
+      max-width: 600px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 60vh;
+      margin-top: 20px;
+      color: black;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .chat-input button {
+      padding: 15px 20px;
+      background-color: #7F00FF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .chat-input button:hover {
+      background-color: #5e00c0;
+    }
+
+    .message {
+      margin-bottom: 10px;
+    }
+
+    .user {
+      font-weight: bold;
+      color: #7F00FF;
+    }
+
+    .bot {
+      font-weight: bold;
+      color: #E100FF;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <img src="static/images/img1.png" alt="Company Logo">
+  </div>
+  <h1>Your Smart AI Assistant</h1>
+  <div class="chat-container">
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your message here..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+    function sendMessage() {
+      const userInput = document.getElementById('userInput');
+      const chatMessages = document.getElementById('chatMessages');
+      const message = userInput.value.trim();
+
+      if (message === '') return;
+
+      // Add user message
+      chatMessages.innerHTML += `<div class="message"><span class="user">You:</span> ${message}</div>`;
+
+      // Simple bot reply
+      const botReply = getBotReply(message);
+      chatMessages.innerHTML += `<div class="message"><span class="bot">Bot:</span> ${botReply}</div>`;
+
+      userInput.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotReply(message) {
+      // Basic example replies
+      if (message.toLowerCase().includes("hello")) {
+        return "Hi! How can I help you today?";
+      } else if (message.toLowerCase().includes("help")) {
+        return "Sure, tell me what you need assistance with.";
+      } else {
+        return "I'm here to assist you with anything you need!";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
